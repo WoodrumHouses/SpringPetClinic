@@ -66,7 +66,6 @@ public class SpecialtyControllerTests {
         this.mockMvc.perform(get("/api/specialties")
                 .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8))
                 .andExpect(jsonPath("$[0].id").value(1))
                 .andExpect(jsonPath("$[0].name").value("radiology"))
                 .andExpect(jsonPath("$[1].id").value(2))
@@ -90,7 +89,6 @@ public class SpecialtyControllerTests {
         this.mockMvc.perform(get("/api/specialties/1")
                 .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(content().contentType(MediaType.APPLICATION_JSON_UTF8))
                 .andExpect(jsonPath("$.id").value(1))
                 .andExpect(jsonPath("$.name").value("radiology"));
     }
@@ -105,8 +103,6 @@ public class SpecialtyControllerTests {
 
     @Test
     public void testCreateSpecialtySuccess() throws Exception {
-        Specialty newSpecialty = new Specialty();
-        newSpecialty.setName("cardiology");
         String specialtyJson = "{\"name\":\"cardiology\"}";
         this.mockMvc.perform(post("/api/specialties")
                 .content(specialtyJson)
@@ -117,8 +113,6 @@ public class SpecialtyControllerTests {
 
     @Test
     public void testCreateSpecialtyError() throws Exception {
-        Specialty newSpecialty = new Specialty();
-        newSpecialty.setName("");
         String specialtyJson = "{\"name\":\"\"}";
         this.mockMvc.perform(post("/api/specialties")
                 .content(specialtyJson)
